@@ -68,6 +68,13 @@ function updateProducts() {
     const searchMatch = !query || (card.dataset.search + " " + card.innerText).toLowerCase().includes(query);
     card.classList.toggle("is-hidden", !(categoryMatch && searchMatch));
   });
+  document.querySelectorAll("[data-category-heading]").forEach(heading => {
+    const category = heading.dataset.categoryHeading;
+    const hasVisibleCards = cards.some(card =>
+      card.dataset.category === category && !card.classList.contains("is-hidden")
+    );
+    heading.classList.toggle("is-hidden", !hasVisibleCards);
+  });
 }
 filters.forEach(button => button.addEventListener("click", () => {
   activeFilter = button.dataset.filter;

@@ -2684,3 +2684,172 @@ button,a {
         animation: none;
     }
 }
+
+/* THEME MEN 04: two-image gallery */
+.product-gallery .slide-photo-theme-men04 {
+    padding: 10px;
+    background: #07111b;
+    cursor: zoom-in;
+}
+.product-gallery .slide-photo-theme-men04 img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border: 1px solid rgba(75, 190, 230, .55);
+    background: #07111b;
+}
+.gallery-lightbox-stage .slide-photo-theme-men04 {
+    padding: 12px !important;
+    background: #030912 !important;
+}
+.gallery-lightbox-stage .slide-photo-theme-men04 img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border: 1px solid rgba(75, 190, 230, .75);
+    background: #030912;
+}
+
+
+/* Strong full-width separators between collections in All */
+.category-divider {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 82px;
+  box-sizing: border-box;
+  margin: 30px 0 8px;
+  padding: 18px 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 0;
+  border-top: 1px solid rgba(205, 176, 119, .34);
+  border-bottom: 1px solid rgba(205, 176, 119, .34);
+  background:
+    linear-gradient(90deg, rgba(205,176,119,.105), rgba(205,176,119,.025) 48%, rgba(205,176,119,.085));
+}
+.category-divider::before,
+.category-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(226,202,155,.58), transparent);
+}
+.category-divider::before { top: 3px; opacity: .42; }
+.category-divider::after { bottom: 3px; opacity: .42; }
+.category-divider > span {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(205,176,119,.55);
+  border-radius: 50%;
+  color: #e2c99a;
+  background: #171511;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.category-divider > div { flex: 0 0 auto; }
+.category-divider > div small {
+  color: #c3a36a;
+  font-size: 8px;
+  letter-spacing: 2.4px;
+  margin-bottom: 5px;
+}
+.category-divider h3 {
+  margin: 0;
+  color: #f0e9dc;
+  font-size: 25px;
+  line-height: 1.1;
+}
+.category-divider > i {
+  display: block;
+  flex: 1 1 auto;
+  height: 1px;
+  margin-left: 12px;
+  background: linear-gradient(90deg, rgba(205,176,119,.55), rgba(205,176,119,.08) 80%, transparent);
+}
+.category-divider.is-hidden { display: none !important; }
+
+@media (max-width: 640px) {
+  .category-divider {
+    min-height: 72px;
+    margin: 22px 0 6px;
+    padding: 14px 10px 16px;
+    gap: 12px;
+  }
+  .category-divider > span { width: 31px; height: 31px; }
+  .category-divider h3 { font-size: 21px; }
+}
+
+
+/* Simple full-row category bars */
+.product-grid > .category-divider {
+  grid-column: 1 / -1 !important;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 2px;
+  padding: 12px 2px;
+  box-sizing: border-box;
+  border: 0;
+  border-top: 1px solid rgba(201, 170, 111, .58);
+  border-bottom: 1px solid rgba(201, 170, 111, .18);
+  border-radius: 0;
+  background: transparent;
+}
+.product-grid > .category-divider::before,
+.product-grid > .category-divider::after {
+  content: none !important;
+}
+.product-grid > .category-divider > span {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(201, 170, 111, .5);
+  border-radius: 50%;
+  color: #d7bd8c;
+  background: transparent;
+  font-size: 9px;
+}
+.product-grid > .category-divider > div {
+  flex: 0 0 auto;
+}
+.product-grid > .category-divider > div small {
+  display: block;
+  margin: 0 0 2px;
+  color: #b99a62;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.product-grid > .category-divider h3 {
+  margin: 0;
+  color: #eee8dc;
+  font-size: 19px;
+  line-height: 1.15;
+}
+.product-grid > .category-divider > i {
+  display: block;
+  flex: 1 1 auto;
+  height: 1px;
+  margin: 0;
+  background: linear-gradient(90deg, rgba(201,170,111,.5), rgba(201,170,111,.04));
+}
+.product-grid > .category-divider.is-hidden {
+  display: none !important;
+}
