@@ -1,6 +1,6 @@
 # COPYRIGHT NOTICE
 
-© 2026 iArt (10008). All Rights Reserved.
+© 2027 iArt (10008). All Rights Reserved.
 
 All designs, graphics, images, profile layouts, animations, visual effects, and other original content displayed on this profile are the property of iArt (10008), unless otherwise stated.
 
