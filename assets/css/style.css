@@ -2871,3 +2871,88 @@ button,a {
 }
 @media(prefers-reduced-motion:reduce){.hero-carousel .hero-slide{transition:none}}
 }
+
+/* Hero spacing repair: keep the fan gallery inside its own right column. */
+@media (min-width: 901px) {
+  .hero {
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    column-gap: clamp(28px, 4vw, 64px);
+  }
+  .hero-copy {
+    max-width: 540px;
+    width: 100%;
+  }
+  .hero-copy h1,
+  .hero-copy .hero-text,
+  .hero-copy .hero-buttons,
+  .hero-copy .hero-stats {
+    max-width: 100%;
+  }
+  .hero-showcase.hero-carousel {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    contain: paint;
+  }
+  .hero-carousel .hero-slides {
+    transform: translateX(34px);
+  }
+  .hero-carousel .hero-slide {
+    width: min(350px, 72%);
+  }
+  .hero-carousel .hero-slide:nth-child(1) { transform: translate(-36%, -1%) rotate(-16deg) scale(.82); }
+  .hero-carousel .hero-slide:nth-child(2) { transform: translate(-26%, -4%) rotate(-10deg) scale(.88); }
+  .hero-carousel .hero-slide:nth-child(3) { transform: translate(-14%, -6%) rotate(-5deg) scale(.94); }
+  .hero-carousel .hero-slide:nth-child(4) { transform: translate(14%, -6%) rotate(5deg) scale(.94); }
+  .hero-carousel .hero-slide:nth-child(5) { transform: translate(26%, -4%) rotate(10deg) scale(.88); }
+  .hero-carousel .hero-slide:nth-child(6) { transform: translate(36%, -1%) rotate(16deg) scale(.82); }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .hero { column-gap: 24px; padding-left: 6%; padding-right: 6%; }
+  .hero-carousel .hero-slides { transform: translateX(20px); }
+  .hero-carousel .hero-slide { width: min(310px, 72%); }
+}
+@media (max-width: 900px) {
+  .hero-showcase.hero-carousel { overflow: hidden; }
+  .hero-carousel .hero-slides { transform: none; }
+}
+
+/* Hero overlap correction: keep headline and carousel in separate columns */
+@media (min-width: 901px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr) !important;
+    column-gap: clamp(34px, 4vw, 72px) !important;
+    padding-left: 7% !important;
+    padding-right: 7% !important;
+  }
+  .hero-copy {
+    width: 100%;
+    max-width: 100%;
+    padding-right: clamp(18px, 2vw, 34px);
+    z-index: 5 !important;
+  }
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(44px, 4.35vw, 68px) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -2.2px !important;
+    overflow-wrap: normal;
+  }
+  .hero-text {
+    max-width: 410px;
+  }
+  .hero-showcase {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    overflow: visible;
+  }
+  .hero-carousel .hero-slide {
+    width: min(410px, 86%) !important;
+  }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero { column-gap: 26px !important; padding-left: 6% !important; padding-right: 6% !important; }
+  .hero h1 { font-size: clamp(42px, 4.5vw, 56px) !important; }
+  .hero-carousel .hero-slide { width: min(360px, 88%) !important; }
+}
