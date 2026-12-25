@@ -328,3 +328,15 @@ document.addEventListener("keydown", event => {
     });
   }
 })();
+
+// Hero carousel: six profile previews, advancing automatically every 4.5 seconds.
+(() => {
+ const root=document.querySelector('.hero-carousel'); if(!root)return;
+ const slides=[...root.querySelectorAll('.hero-slide')],dots=[...root.querySelectorAll('.hero-slide-dots button')];
+ if(!slides.length)return; let current=0,timer;
+ const show=i=>{current=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('is-active',n===current));dots.forEach((d,n)=>{d.classList.toggle('active',n===current);d.setAttribute('aria-current',n===current?'true':'false')})};
+ const start=()=>{clearInterval(timer);timer=setInterval(()=>show(current+1),4200)};
+ dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start()}));
+ root.addEventListener('mouseenter',()=>clearInterval(timer));root.addEventListener('mouseleave',start);
+ root.addEventListener('focusin',()=>clearInterval(timer));root.addEventListener('focusout',start);show(0);start();
+})();
