@@ -2956,3 +2956,29 @@ button,a {
   .hero h1 { font-size: clamp(42px, 4.5vw, 56px) !important; }
   .hero-carousel .hero-slide { width: min(360px, 88%) !important; }
 }
+
+/* Final hero fan fit: keep every preview fully visible on the right. */
+@media (min-width: 901px) {
+  .hero-showcase.hero-carousel {
+    overflow: visible !important;
+    width: 100%;
+    max-width: 100%;
+  }
+  .hero-carousel .hero-slides {
+    transform: translateX(-22px) !important;
+  }
+  .hero-carousel .hero-slide {
+    width: min(330px, 72%) !important;
+  }
+  .hero-carousel .hero-slide:nth-child(1) { transform: translate(-25%, -1%) rotate(-14deg) scale(.80) !important; }
+  .hero-carousel .hero-slide:nth-child(2) { transform: translate(-19%, -4%) rotate(-9deg) scale(.87) !important; }
+  .hero-carousel .hero-slide:nth-child(3) { transform: translate(-11%, -6%) rotate(-4deg) scale(.93) !important; }
+  .hero-carousel .hero-slide:nth-child(4) { transform: translate(11%, -6%) rotate(4deg) scale(.93) !important; }
+  .hero-carousel .hero-slide:nth-child(5) { transform: translate(19%, -4%) rotate(9deg) scale(.87) !important; }
+  .hero-carousel .hero-slide:nth-child(6) { transform: translate(25%, -1%) rotate(14deg) scale(.80) !important; }
+  .hero-carousel .hero-slide.is-active { transform: translate(-22px, -2%) rotate(0) scale(1.02) !important; }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero-carousel .hero-slides { transform: translateX(-28px) !important; }
+  .hero-carousel .hero-slide { width: min(290px, 70%) !important; }
+}
